@@ -1,0 +1,50 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：6 步流水线、断点续跑、运行核查
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、状态文件、限制
+  - path: rules/pipeline_rules.md
+    kind: rule
+    description: 步骤契约、状态取值、失败处置、报告要求
+  - path: scripts/pipeline_lib.py
+    kind: script
+    runtime: python3
+    description: 各步骤实现（加载/画像/清洗/统计/SVG/报告）
+  - path: scripts/stats_core.py
+    kind: script
+    runtime: python3
+    description: 纯标准库分布函数（t/F/χ²）
+  - path: scripts/run_pipeline.py
+    kind: script
+    runtime: python3
+    description: 流水线执行器，支持 --resume 断点续跑
+  - path: scripts/audit_pipeline.py
+    kind: script
+    runtime: python3
+    description: 步骤完整/状态合法/失败有说明/报告可追溯
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json
+  - path: examples/demo_data.csv
+    kind: example
+    description: 最小示例数据（示意）
+  - path: examples/demo_spec.json
+    kind: example
+    description: 最小示例 spec（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: numpy
+      required: true
+    - name: pandas
+      required: true
