@@ -1,0 +1,125 @@
+{
+ "case_id": "demo-clean-001",
+ "status": "success",
+ "rows": {
+  "input": 15,
+  "output": 14,
+  "dropped": 1
+ },
+ "columns": [
+  {
+   "name": "id",
+   "dtype": "int64",
+   "missing_before": 0,
+   "rule": "none",
+   "affected_rows": 0
+  },
+  {
+   "name": "age",
+   "dtype": "float64",
+   "missing_before": 3,
+   "rule": "missing:median",
+   "affected_rows": 2
+  },
+  {
+   "name": "group",
+   "dtype": "str",
+   "missing_before": 0,
+   "rule": "none",
+   "affected_rows": 0
+  },
+  {
+   "name": "conc_mgL",
+   "dtype": "float64",
+   "missing_before": 0,
+   "rule": "unit,outliers:flag",
+   "affected_rows": 15
+  },
+  {
+   "name": "site",
+   "dtype": "str",
+   "missing_before": 0,
+   "rule": "none",
+   "affected_rows": 0
+  }
+ ],
+ "rules_applied": [
+  {
+   "column": "*",
+   "rule": "drop_duplicates",
+   "params": {},
+   "affected_rows": 1
+  },
+  {
+   "column": "age",
+   "rule": "missing:median",
+   "params": {
+    "value": 28.5
+   },
+   "affected_rows": 2
+  },
+  {
+   "column": "conc_mgL",
+   "rule": "unit",
+   "params": {
+    "from": "mg/L",
+    "to": "µg/L",
+    "factor": 1000
+   },
+   "affected_rows": 14
+  },
+  {
+   "column": "conc_mgL",
+   "rule": "outliers:flag",
+   "params": {
+    "method": "iqr"
+   },
+   "affected_rows": 1
+  }
+ ],
+ "audit": {
+  "required_complete": {
+   "ok": true,
+   "issues": []
+  },
+  "duplicates": {
+   "ok": true,
+   "issues": []
+  },
+  "covered": {
+   "ok": true,
+   "issues": []
+  },
+  "numeric": {
+   "ok": true,
+   "issues": []
+  },
+  "units": {
+   "ok": true,
+   "issues": []
+  },
+  "rows_conserved": {
+   "ok": true,
+   "issues": []
+  }
+ },
+ "unresolved": [],
+ "artifacts": [
+  {
+   "path": "cleaned.csv",
+   "kind": "csv"
+  },
+  {
+   "path": "clean_log.json",
+   "kind": "json"
+  },
+  {
+   "path": "quality_report.md",
+   "kind": "markdown"
+  },
+  {
+   "path": "rules.json",
+   "kind": "json"
+  }
+ ]
+}
