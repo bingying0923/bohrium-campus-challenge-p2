@@ -1,0 +1,45 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：样式规范→对象素材映射→逐张提示词→一致性核查
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、配置格式、限制
+  - path: rules/prompt_templates.md
+    kind: rule
+    description: 提示词结构、样式前缀、替换/新增复用规则、否定约束
+  - path: rules/style_spec.schema.json
+    kind: template
+    description: 样式规范字段定义
+  - path: scripts/style_spec.py
+    kind: script
+    runtime: python3
+    description: 样式规范初始化/合并
+  - path: scripts/asset_map.py
+    kind: script
+    runtime: python3
+    description: 对象↔素材映射与核对
+  - path: scripts/build_prompts.py
+    kind: script
+    runtime: python3
+    description: 生成每张图的生图提示词（共样式前缀）
+  - path: scripts/audit_series.py
+    kind: script
+    runtime: python3
+    description: 对象/样式/内容/交付 核查
+  - path: examples/demo_case.json
+    kind: example
+    description: 最小示例案例（示意）
+  - path: examples/demo_style_spec.json
+    kind: example
+    description: 最小示例样式规范（示意）
+  - path: examples/demo_record.json
+    kind: example
+    description: 最小示例生成记录（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party: []
