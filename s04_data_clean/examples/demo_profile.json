@@ -1,0 +1,72 @@
+{
+ "rows": 15,
+ "columns": [
+  {
+   "name": "id",
+   "dtype": "int64",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "unique": 14,
+   "numeric": true,
+   "min": 1.0,
+   "max": 14.0,
+   "median": 7.0,
+   "iqr_outliers": 0,
+   "non_numeric": 0
+  },
+  {
+   "name": "age",
+   "dtype": "float64",
+   "missing": 3,
+   "missing_rate": 0.2,
+   "unique": 11,
+   "numeric": false,
+   "sample": [
+    "24.0",
+    "27.0",
+    "31.0"
+   ]
+  },
+  {
+   "name": "group",
+   "dtype": "str",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "unique": 2,
+   "numeric": false,
+   "sample": [
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "name": "conc_mgL",
+   "dtype": "float64",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "unique": 7,
+   "numeric": true,
+   "min": 0.27,
+   "max": 9.99,
+   "median": 0.29,
+   "iqr_outliers": 1,
+   "non_numeric": 0
+  },
+  {
+   "name": "site",
+   "dtype": "str",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "unique": 2,
+   "numeric": false,
+   "sample": [
+    "lab1",
+    "lab1",
+    "lab2"
+   ]
+  }
+ ],
+ "duplicates_all": 1,
+ "duplicates_key": 1
+}
