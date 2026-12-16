@@ -1,0 +1,7 @@
+﻿{"key": "id", "required": ["id", "age", "conc_mgL"], "drop_duplicates": true,
+ "columns": {
+   "age": {"missing": "median", "outliers": "flag"},
+   "group": {"missing": "mode", "strip": true},
+   "conc_mgL": {"missing": "median", "outliers": "flag", "unit": {"from": "mg/L", "to": "µg/L", "factor": 1000}},
+   "site": {"missing": "mode", "strip": true, "lower": true}
+ }}
