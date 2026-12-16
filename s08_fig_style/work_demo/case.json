@@ -1,0 +1,8 @@
+﻿{"objects": [
+   {"id": "o1", "name": "线粒体", "asset": "mito_line.svg", "count": 2, "required": true},
+   {"id": "o2", "name": "ATP 分子", "asset": "atp_icon.svg", "count": 3, "required": true}
+ ],
+ "figures": [
+   {"name": "fig1", "content": "线粒体与 ATP 生成过程", "objects": ["o1", "o2"], "keep_elements": ["膜结构", "箭头方向"]},
+   {"name": "fig2", "content": "线粒体数量变化", "objects": ["o1"], "keep_elements": ["数量对比"]}
+ ]}
