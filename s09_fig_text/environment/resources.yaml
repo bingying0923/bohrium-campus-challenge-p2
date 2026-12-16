@@ -1,0 +1,39 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：读标签→纠错→排版计划→只改文字编辑→读回核对
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、输入格式、限制
+  - path: rules/text_rules.md
+    kind: rule
+    description: 符号/单位/大小写/空格/双语排版/长标签避让规则
+  - path: scripts/build_label_map.py
+    kind: script
+    runtime: python3
+    description: 对照纠错表与符号规则生成改前→改后清单
+  - path: scripts/plan_layout.py
+    kind: script
+    runtime: python3
+    description: 字号阶梯、换行估算与重叠风险
+  - path: scripts/check_labels.py
+    kind: script
+    runtime: python3
+    description: 改后读回逐条核对（准确/完整/语言版本）
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json
+  - path: examples/demo_labels.json
+    kind: example
+    description: 最小示例标签清单（示意）
+  - path: examples/demo_glossary.csv
+    kind: example
+    description: 最小示例纠错表（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party: []
