@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "paper-to-academic-ppt slide_plan",
+  "type": "object",
+  "required": ["slides"],
+  "properties": {
+    "title": {"type": "string"},
+    "max_slides": {"type": "integer"},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layout", "title", "evidence", "notes"],
+        "properties": {
+          "layout": {"enum": ["title", "content"]},
+          "title": {"type": "string"},
+          "claim": {"type": "string"},
+          "bullets": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "ref", "anchor"],
+              "properties": {
+                "type": {"enum": ["figure", "table", "section", "paragraph"]},
+                "ref": {"type": "string"},
+                "anchor": {"type": "string"}
+              }
+            }
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}
