@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "paper-to-academic-ppt result.json",
+  "type": "object",
+  "required": ["case_id", "status", "deck", "slide_count", "slides", "checks", "unresolved"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "failed", "stuck"]},
+    "deck": {"type": "string"},
+    "slide_count": {"type": "integer"},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "layout", "title", "evidence", "notes"],
+        "properties": {
+          "index": {"type": "integer"},
+          "layout": {"enum": ["title", "content"]},
+          "title": {"type": "string"},
+          "claim": {"type": "string"},
+          "bullets": {"type": "array", "items": {"type": "string"}},
+          "evidence": {"type": "array", "items": {"type": "object"}},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "paper_map": {"type": "object"},
+    "checks": {"type": "object"},
+    "unresolved": {"type": "array", "items": {"type": "object"}},
+    "artifacts": {"type": "array", "items": {"type": "object"}}
+  }
+}
