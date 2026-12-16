@@ -1,0 +1,50 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：画像→规则→清洗→质量核查→产出
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、rules.json 格式、核查项、限制
+  - path: rules/cleaning_rules.md
+    kind: rule
+    description: 缺失/异常/重复/格式/单位的规则口径
+  - path: scripts/profile_data.py
+    kind: script
+    runtime: python3
+    description: 字段画像（缺失、唯一值、IQR异常、重复行）
+  - path: scripts/clean_data.py
+    kind: script
+    runtime: python3
+    description: 规则化清洗并生成 clean_log.json
+  - path: scripts/audit_clean.py
+    kind: script
+    runtime: python3
+    description: 六项质量核查
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json + quality_report.md
+  - path: examples/demo_data.csv
+    kind: example
+    description: 最小示例数据（示意）
+  - path: examples/demo_rules.json
+    kind: example
+    description: 最小示例规则（示意）
+  - path: examples/demo_profile.json
+    kind: example
+    description: 最小示例画像输出（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: pandas
+      required: true
+    - name: openpyxl
+      optional: true
+      note: 仅读 .xlsx 时需要
