@@ -1,0 +1,4 @@
+﻿{"figures": [
+  {"name": "fig1", "file": "fig1.png", "palette_primary": "#4C72B0", "font_family": "Arial", "line_width": 1.5, "panel_label": "a", "objects": ["o1","o2"], "elements_present": ["膜结构", "箭头方向"]},
+  {"name": "fig2", "file": "fig2.png", "palette_primary": "#4C72B0", "font_family": "Arial", "line_width": 1.5, "panel_label": "b", "objects": ["o1"], "elements_present": ["数量对比"]}
+]}
