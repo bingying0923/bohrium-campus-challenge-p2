@@ -1,0 +1,53 @@
+{
+ "name": "series-style-v1",
+ "source": "reference figure",
+ "palette": {
+  "primary": "#4C72B0",
+  "secondary": "#DD8452",
+  "accent": "#55A868",
+  "warm": "#C44E52",
+  "neutral": "#8172B3",
+  "background": "#FFFFFF",
+  "text": "#222222"
+ },
+ "fonts": {
+  "family": "Arial",
+  "title_pt": 14,
+  "label_pt": 12,
+  "tick_pt": 10,
+  "panel_pt": 12
+ },
+ "lines": {
+  "axis_width": 1.0,
+  "series_width": 1.5,
+  "grid": "light",
+  "grid_color": "#E3E3E3"
+ },
+ "icons": {
+  "style": "line",
+  "stroke": 1.5,
+  "corner": "round",
+  "monochrome": true
+ },
+ "panel_labels": {
+  "style": "lowercase_bold",
+  "position": "top-left",
+  "size_pt": 12
+ },
+ "canvas": {
+  "width_mm": 180,
+  "height_mm": 120,
+  "dpi": 300,
+  "background": "#FFFFFF"
+ },
+ "forbidden": [
+  "3D",
+  "gradient fill",
+  "drop shadow",
+  "watermark",
+  "extra objects",
+  "misleading data arrows",
+  "mixed colour systems"
+ ],
+ "notes": []
+}
