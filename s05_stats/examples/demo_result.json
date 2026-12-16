@@ -1,0 +1,87 @@
+{
+ "case_id": "demo-stats-001",
+ "status": "success",
+ "design": "two_group",
+ "outcome": "score",
+ "group": "group",
+ "descriptive": {
+  "groups": [
+   {
+    "name": "A",
+    "n": 8,
+    "mean": 12.0625,
+    "sd": 0.2669,
+    "median": 12.05,
+    "iqr": 0.35,
+    "min": 11.7,
+    "max": 12.5,
+    "skew": 0.237
+   },
+   {
+    "name": "B",
+    "n": 8,
+    "mean": 9.925,
+    "sd": 0.2816,
+    "median": 9.95,
+    "iqr": 0.375,
+    "min": 9.5,
+    "max": 10.3,
+    "skew": -0.231
+   },
+   {
+    "name": "__overall__",
+    "n": 16,
+    "mean": 10.9937,
+    "sd": 1.1352,
+    "median": 11.0,
+    "iqr": 2.05,
+    "min": 9.5,
+    "max": 12.5,
+    "skew": -0.009
+   }
+  ]
+ },
+ "tests": [
+  {
+   "name": "mann_whitney_u",
+   "groups": [
+    "A",
+    "B"
+   ],
+   "statistic": 64.0,
+   "p": 0.000778,
+   "alpha": 0.05,
+   "significant": true,
+   "effect_size": {
+    "name": "rank_biserial",
+    "value": -1.0
+   },
+   "ci95": {
+    "low": null,
+    "high": null,
+    "method": "非参数"
+   }
+  }
+ ],
+ "interpretation": [
+  "描述统计：A n=8 均值=12.0625 中位数=12.05；B n=8 均值=9.925 中位数=9.95；__overall__ n=16 均值=10.9937 中位数=11.0。",
+  "Mann-Whitney U 检验：U=64.0，p=0.000778，差异显著（两组分布位置差异的稳健检验）。"
+ ],
+ "limitations": [
+  "样本量 n=16，外推到更大总体时需谨慎。",
+  "观察性数据只能说明相关，不能证明因果。",
+  "部分比较因偏态或样本量改用非参数检验，效应量解释与参数检验不同。"
+ ],
+ "code": "scripts/describe.py, scripts/infer.py",
+ "artifacts": [
+  {
+   "path": "stats_report.md",
+   "kind": "markdown"
+  },
+  {
+   "path": "analysis.json",
+   "kind": "json"
+  }
+ ],
+ "unresolved": []
+}
