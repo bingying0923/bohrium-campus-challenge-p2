@@ -1,0 +1,20 @@
+你是一名科研绘图助手，请严格按下列样式重绘这张系列图。参考图作为样式依据（配色、字体、线宽、图标、面板标签）。
+样式约束（整套图共用，逐张保持一致）：
+- 配色：主色 #4C72B0，辅色 #DD8452，强调 #55A868，暖色 #C44E52，中性 #8172B3，背景 #FFFFFF，文字 #222222
+- 字体：Arial；标题 14pt，标签 12pt，刻度 10pt，面板 12pt
+- 线：坐标轴 1.0，数据线 1.5，网格 light（#E3E3E3）
+- 图标：line 风格，描边 1.5，round 转角，单色=True
+- 面板标签：lowercase_bold，位置 top-left，12pt
+- 画布：180×120 mm，300 dpi，背景 #FFFFFF
+- 禁止：3D、gradient fill、drop shadow、watermark、extra objects、misleading data arrows、mixed colour systems
+
+【本图内容 / this figure】
+图名: fig2
+内容: 线粒体数量变化
+
+使用对象（编号—名称—素材，数量固定）:
+- o1 | 线粒体 | mito_line.svg | 数量 2
+必须保留的科学要素: 数量对比
+
+输出要求: 只重绘本图，不新增/删除对象；不改变对象之间的指示关系；不换配色；不添加 3D、渐变、阴影、水印；面板标签沿用样式规范。
+若案例要求替换/新增对象，只改本图对象清单，其余沿用 style_spec 与 asset_map。
