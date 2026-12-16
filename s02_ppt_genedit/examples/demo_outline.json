@@ -1,0 +1,10 @@
+{
+  "slides": [
+    {"layout": "title", "title": "低浓度铅离子比色检测", "claim": "一种低成本便携检测方案", "bullets": [],
+     "evidence": [{"type": "section", "ref": "Title", "anchor": "p001"}], "notes": "开场：说明论文要解决的问题。"},
+    {"layout": "content", "title": "方法", "claim": "螯合膜富集 + 手机拍照读数", "bullets": ["0.45 µm 滤膜过滤", "12 min 完成一次检测"],
+     "evidence": [{"type": "section", "ref": "Methods", "anchor": "p004"}], "notes": "讲清流程，不念公式。"},
+    {"layout": "content", "title": "结果", "claim": "检出限 0.8 µg/L，回收率 92%–108%", "bullets": ["低于参考方法", "三个批次斜率稳定"],
+     "evidence": [{"type": "paragraph", "ref": "Results", "anchor": "p005"}], "notes": "先说结论再指图。"}
+  ]
+}
