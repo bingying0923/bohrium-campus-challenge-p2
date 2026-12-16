@@ -1,0 +1,16 @@
+{
+  "file": "figure.tiff",
+  "checks": [
+    {"name": "format", "required": "tiff", "measured": "tiff", "pass": true},
+    {"name": "width_mm", "required": 180, "measured": 180.0, "pass": true},
+    {"name": "height_mm", "required": 120, "measured": 120.0, "pass": true},
+    {"name": "dpi", "required": 300, "measured": 300, "pass": true},
+    {"name": "color_mode", "required": "rgb", "measured": "RGB", "pass": true},
+    {"name": "compression", "required": "lzw", "measured": "lzw", "pass": true},
+    {"name": "transparency", "required": false, "measured": false, "pass": true},
+    {"name": "line_width", "required": "0.5-2.0", "measured": "0.67-1.5", "pass": true},
+    {"name": "size_kb", "required": 5000, "measured": 412.3, "pass": true},
+    {"name": "clipped", "required": false, "measured": false, "pass": true}
+  ],
+  "all_pass": true
+}
