@@ -1,0 +1,197 @@
+{
+ "case_id": "demo-ppt-001",
+ "status": "success",
+ "deck": "deck.pptx",
+ "slide_count": 8,
+ "slides": [
+  {
+   "index": 1,
+   "layout": "title",
+   "title": "A Low-Cost Colorimetric Sensor for Lead Detection",
+   "claim": "",
+   "bullets": [],
+   "evidence": [
+    {
+     "type": "section",
+     "ref": "Title",
+     "anchor": "p001"
+    }
+   ],
+   "notes": "开场：一句话说清这篇论文解决什么问题。"
+  },
+  {
+   "index": 2,
+   "layout": "content",
+   "title": "研究背景与问题",
+   "claim": "Lead contamination of drinking water remains a public health",
+   "bullets": [
+    "Laboratory methods suc"
+   ],
+   "evidence": [
+    {
+     "type": "section",
+     "ref": "Introduction",
+     "anchor": "p003"
+    }
+   ],
+   "notes": "从“为什么要做”过渡到“别人做到哪”。"
+  },
+  {
+   "index": 3,
+   "layout": "content",
+   "title": "方法总览",
+   "claim": "We collected 36 water samples from three cities between Marc",
+   "bullets": [
+    "Samples were filtered ",
+    "Each assay took 12 min",
+    "总览图：Figure 1"
+   ],
+   "evidence": [
+    {
+     "type": "section",
+     "ref": "Methods",
+     "anchor": "p004"
+    },
+    {
+     "type": "figure",
+     "ref": "Figure 1",
+     "anchor": "p006"
+    }
+   ],
+   "notes": "讲清输入→处理→输出这条链，不要念公式。"
+  },
+  {
+   "index": 4,
+   "layout": "content",
+   "title": "结果 1",
+   "claim": "Recovery from spiked samples ranged from 92% to 108% across ",
+   "bullets": [
+    "见 Figure 1",
+    "The detection limit of",
+    "The calibration slope "
+   ],
+   "evidence": [
+    {
+     "type": "paragraph",
+     "ref": "Results",
+     "anchor": "p005"
+    }
+   ],
+   "notes": "先说结论，再指图；被追问时给补充数据。"
+  },
+  {
+   "index": 5,
+   "layout": "content",
+   "title": "结果 2",
+   "claim": "Figure 1: Schematic of the sensor workflow and readout.",
+   "bullets": [
+    "见 Figure 1"
+   ],
+   "evidence": [
+    {
+     "type": "paragraph",
+     "ref": "Results",
+     "anchor": "p006"
+    }
+   ],
+   "notes": "先说结论，再指图；被追问时给补充数据。"
+  },
+  {
+   "index": 6,
+   "layout": "content",
+   "title": "结果 3",
+   "claim": "Table 2: Recovery of spiked water samples.",
+   "bullets": [
+    "见 Figure 1"
+   ],
+   "evidence": [
+    {
+     "type": "paragraph",
+     "ref": "Results",
+     "anchor": "p007"
+    }
+   ],
+   "notes": "先说结论，再指图；被追问时给补充数据。"
+  },
+  {
+   "index": 7,
+   "layout": "content",
+   "title": "局限与边界",
+   "claim": "These results may suggest that the method could be applied i",
+   "bullets": [
+    "A limitation of this s"
+   ],
+   "evidence": [
+    {
+     "type": "paragraph",
+     "ref": "Discussion",
+     "anchor": "p008"
+    }
+   ],
+   "notes": "主动讲限制，比被问出来好。"
+  },
+  {
+   "index": 8,
+   "layout": "content",
+   "title": "结论",
+   "claim": "The sensor offers a low-cost route to lead screening with a ",
+   "bullets": [],
+   "evidence": [
+    {
+     "type": "paragraph",
+     "ref": "Conclusion",
+     "anchor": "p009"
+    }
+   ],
+   "notes": "收束到主结论，不要引入新数据。"
+  }
+ ],
+ "paper_map": {
+  "sections": 7,
+  "paragraphs": 9,
+  "figures": 1,
+  "tables": 1,
+  "numbers": 12
+ },
+ "checks": {
+  "evidence": {
+   "ok": true,
+   "issues": []
+  },
+  "numbers": {
+   "ok": true,
+   "issues": []
+  },
+  "figures": {
+   "ok": true,
+   "issues": []
+  },
+  "length": {
+   "ok": true,
+   "issues": []
+  },
+  "notes": {
+   "ok": true,
+   "issues": []
+  },
+  "open": {
+   "ok": true,
+   "issues": []
+  }
+ },
+ "unresolved": [],
+ "artifacts": [
+  {
+   "path": "deck.pptx",
+   "kind": "pptx"
+  },
+  {
+   "path": "outline.md",
+   "kind": "markdown"
+  },
+  {
+   "path": "evidence_map.csv",
+   "kind": "csv"
+  }
+ ]
+}
