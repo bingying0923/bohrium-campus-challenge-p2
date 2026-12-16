@@ -1,0 +1,63 @@
+{
+ "case_id": "demo-viz-001",
+ "status": "success",
+ "chart": {
+  "type": "bar",
+  "path": "chart.svg",
+  "width": 800,
+  "height": 500,
+  "title": "各站点浓度对比",
+  "xlabel": "站点",
+  "ylabel": "浓度 (µg/L)",
+  "legend": [],
+  "n": 8
+ },
+ "reason": [
+  "类别 + 数值：柱状图（按值降序）"
+ ],
+ "encodings": [
+  {
+   "channel": "x",
+   "field": "site",
+   "note": "类别/数值"
+  },
+  {
+   "channel": "y",
+   "field": "conc_ugL",
+   "note": "数值 + 单位"
+  }
+ ],
+ "audit": {
+  "title": {
+   "ok": true,
+   "issues": []
+  },
+  "axis": {
+   "ok": true,
+   "issues": []
+  },
+  "legend": {
+   "ok": true,
+   "issues": []
+  },
+  "colors": {
+   "ok": true,
+   "issues": []
+  },
+  "size": {
+   "ok": true,
+   "issues": []
+  }
+ },
+ "unresolved": [],
+ "artifacts": [
+  {
+   "path": "chart.svg",
+   "kind": "svg"
+  },
+  {
+   "path": "viz_notes.md",
+   "kind": "markdown"
+  }
+ ]
+}
