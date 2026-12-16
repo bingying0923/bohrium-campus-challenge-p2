@@ -1,0 +1,55 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：论文地图→页结构→生成PPT→六项核查→产物
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、输入输出、方法、限制与维护
+  - path: rules/slide_rules.md
+    kind: rule
+    description: 页型、每页一个主张、≤5条要点、证据锚点、备注写法与禁止项
+  - path: scripts/paper_map.py
+    kind: script
+    runtime: python3
+    description: 论文地图：章节/段落锚点/图表题注/数值单位
+  - path: scripts/plan_slides.py
+    kind: script
+    runtime: python3
+    description: 由论文地图生成页结构建议（标题+主张+要点+证据+备注）
+  - path: scripts/build_deck.py
+    kind: script
+    runtime: python3
+    description: 按页结构生成 .pptx（python-pptx；缺失时纯标准库回退，py3.8+）
+  - path: scripts/audit_deck.py
+    kind: script
+    runtime: python3
+    description: 证据锚点/数值/图表编号/长度/备注/可打开 六项核查
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json + outline.md + evidence_map.csv
+  - path: templates/slide_plan.schema.json
+    kind: template
+    description: 页结构 JSON 字段定义
+  - path: templates/result.schema.json
+    kind: template
+    description: 输出契约
+  - path: examples/demo_paper.md
+    kind: example
+    description: 最小示例论文（自拟，非正式案例）
+  - path: examples/demo_plan.json
+    kind: example
+    description: 最小示例的页结构（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意，不是正式答案）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: python-pptx
+      optional: true
+      note: 有则用；没有时脚本走内置纯标准库生成器
