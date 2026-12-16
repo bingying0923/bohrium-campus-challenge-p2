@@ -1,0 +1,13 @@
+{
+  "case_id": "demo-export-001",
+  "file_name": "figure.tiff",
+  "format": "tiff",
+  "size_mm": {"width": 180, "height": 120},
+  "dpi": 300,
+  "color_mode": "rgb",
+  "compression": "lzw",
+  "transparency": false,
+  "font_embed": true,
+  "line_width": {"min": 0.5, "max": 2.0},
+  "max_kb": 5000
+}
