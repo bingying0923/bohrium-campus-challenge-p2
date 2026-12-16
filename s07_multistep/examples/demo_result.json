@@ -1,0 +1,148 @@
+{
+ "case_id": "demo-pipe-001",
+ "status": "success",
+ "steps": [
+  {
+   "name": "load",
+   "status": "success",
+   "seconds": 0.0,
+   "outputs": [
+    "loaded.csv"
+   ],
+   "error": ""
+  },
+  {
+   "name": "profile",
+   "status": "success",
+   "seconds": 0.02,
+   "outputs": [
+    "profile.json"
+   ],
+   "error": ""
+  },
+  {
+   "name": "clean",
+   "status": "success",
+   "seconds": 0.01,
+   "outputs": [
+    "cleaned.csv",
+    "clean_log.json"
+   ],
+   "error": ""
+  },
+  {
+   "name": "analyze",
+   "status": "success",
+   "seconds": 0.24,
+   "outputs": [
+    "analysis.json"
+   ],
+   "error": ""
+  },
+  {
+   "name": "visualize",
+   "status": "success",
+   "seconds": 0.01,
+   "outputs": [
+    "chart.svg"
+   ],
+   "error": ""
+  },
+  {
+   "name": "report",
+   "status": "success",
+   "seconds": 0.0,
+   "outputs": [
+    "report.md"
+   ],
+   "error": ""
+  }
+ ],
+ "rows": {
+  "input": 16,
+  "output": 16
+ },
+ "analysis": {
+  "design": "two_group",
+  "outcome": "score",
+  "group": "group",
+  "descriptive": [
+   {
+    "group": "A",
+    "n": 8,
+    "mean": 12.0625,
+    "sd": 0.2669,
+    "median": 12.05
+   },
+   {
+    "group": "B",
+    "n": 8,
+    "mean": 9.925,
+    "sd": 0.2816,
+    "median": 9.95
+   }
+  ],
+  "tests": [
+   {
+    "name": "welch_t",
+    "groups": [
+     "A",
+     "B"
+    ],
+    "statistic": 15.5823,
+    "df": 13.96,
+    "p": 0.0,
+    "effect_size": {
+     "name": "cohens_d",
+     "value": 7.7911
+    },
+    "ci95": {
+     "low": 1.8875,
+     "high": 2.375
+    }
+   }
+  ],
+  "notes": []
+ },
+ "artifacts": [
+  {
+   "path": "report.md",
+   "kind": "markdown"
+  },
+  {
+   "path": "chart.svg",
+   "kind": "svg"
+  },
+  {
+   "path": "cleaned.csv",
+   "kind": "csv"
+  },
+  {
+   "path": "analysis.json",
+   "kind": "json"
+  },
+  {
+   "path": "pipeline_state.json",
+   "kind": "json"
+  }
+ ],
+ "unresolved": [],
+ "checks": {
+  "steps_complete": {
+   "ok": true,
+   "issues": []
+  },
+  "status_valid": {
+   "ok": true,
+   "issues": []
+  },
+  "failures_explained": {
+   "ok": true,
+   "issues": []
+  },
+  "report_traceable": {
+   "ok": true,
+   "issues": []
+  }
+ }
+}
