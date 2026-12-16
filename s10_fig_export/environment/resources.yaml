@@ -1,0 +1,35 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：读要求→作图→导出→实测→preflight→result
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、调用方式、限制
+  - path: rules/export_rules.md
+    kind: rule
+    description: 各格式尺寸/字体/透明/压缩的判据与 preflight 字段
+  - path: scripts/export_artwork.py
+    kind: script
+    runtime: python3
+    description: 导出（TIFF/PDF/EPS）+ 实测 + preflight.json + result.json
+  - path: scripts/verify_artifact.py
+    kind: script
+    runtime: python3
+    description: 独立复核已导出文件
+  - path: examples/demo_requirements.json
+    kind: example
+    description: 最小示例技术要求（示意）
+  - path: examples/demo_preflight.json
+    kind: example
+    description: 最小示例 preflight 输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: matplotlib
+      required: true
+    - name: Pillow
+      required: true
