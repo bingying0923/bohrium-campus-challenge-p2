@@ -1,0 +1,85 @@
+{
+ "lang": "bilingual",
+ "base_pt": 12,
+ "en_pt": 10,
+ "layouts": [
+  {
+   "id": "l1",
+   "text": "线粒体",
+   "font_plan": {
+    "zh_pt": 12,
+    "en_pt": 10
+   },
+   "lines": 1,
+   "per_line_chars": 16,
+   "height_est": 29.7,
+   "shift": "none"
+  },
+  {
+   "id": "l2",
+   "text": "ATP 合成",
+   "font_plan": {
+    "zh_pt": 12,
+    "en_pt": 10
+   },
+   "lines": 1,
+   "per_line_chars": 19,
+   "height_est": 29.7,
+   "shift": "none"
+  },
+  {
+   "id": "l3",
+   "text": "conc ug/L",
+   "font_plan": {
+    "zh_pt": 12,
+    "en_pt": 10
+   },
+   "lines": 1,
+   "per_line_chars": 22,
+   "height_est": 29.7,
+   "shift": "down"
+  },
+  {
+   "id": "l4",
+   "text": "92%",
+   "font_plan": {
+    "zh_pt": 12,
+    "en_pt": 10
+   },
+   "lines": 1,
+   "per_line_chars": 11,
+   "height_est": 29.7,
+   "shift": "down"
+  },
+  {
+   "id": "l5",
+   "text": "25 °C",
+   "font_plan": {
+    "zh_pt": 12,
+    "en_pt": 10
+   },
+   "lines": 1,
+   "per_line_chars": 8,
+   "height_est": 29.7,
+   "shift": "down"
+  }
+ ],
+ "overlap_risks": [
+  {
+   "id": "l3",
+   "issue": "预计高度 29.7 超过框高 26.0",
+   "text": "conc ug/L"
+  },
+  {
+   "id": "l4",
+   "issue": "预计高度 29.7 超过框高 26.0",
+   "text": "92%"
+  },
+  {
+   "id": "l5",
+   "issue": "预计高度 29.7 超过框高 26.0",
+   "text": "25 °C"
+  }
+ ],
+ "unresolved": []
+}
