@@ -1,0 +1,46 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：描述→推断→效应量/区间→解释
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、spec 格式、检验表、限制
+  - path: rules/stats_rules.md
+    kind: rule
+    description: 选检验条件、必报内容、解读与禁止项
+  - path: scripts/stats_core.py
+    kind: script
+    runtime: python3
+    description: 纯标准库分布函数（t/F/χ²/Beta/Gamma）
+  - path: scripts/describe.py
+    kind: script
+    runtime: python3
+    description: 描述统计（分组与总量）
+  - path: scripts/infer.py
+    kind: script
+    runtime: python3
+    description: Welch t / Mann-Whitney / ANOVA / Pearson / χ²，含效应量与 CI
+  - path: scripts/interpret.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json + stats_report.md + analysis.json
+  - path: examples/demo_data.csv
+    kind: example
+    description: 最小示例数据（示意）
+  - path: examples/demo_spec.json
+    kind: example
+    description: 最小示例 spec（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: numpy
+      required: true
+    - name: pandas
+      required: true
