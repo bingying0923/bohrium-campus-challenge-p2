@@ -1,0 +1,49 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：选图→编码出图→可读性核查→产出
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、spec 格式、限制
+  - path: rules/viz_rules.md
+    kind: rule
+    description: 选图、色板、标注、可读性检查
+  - path: scripts/choose_chart.py
+    kind: script
+    runtime: python3
+    description: 按数据形态与问题选图
+  - path: scripts/render_chart.py
+    kind: script
+    runtime: python3
+    description: 纯标准库 SVG 出图（bar/line/scatter/histogram）
+  - path: scripts/audit_viz.py
+    kind: script
+    runtime: python3
+    description: 标题/轴/图例/刻度/色彩/尺寸 核查
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: result.json + viz_notes.md
+  - path: examples/demo_data.csv
+    kind: example
+    description: 最小示例数据（示意）
+  - path: examples/demo_spec.json
+    kind: example
+    description: 最小示例 spec（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: pandas
+      required: true
+    - name: numpy
+      optional: true
+    - name: matplotlib
+      optional: true
+      note: 未安装时用内置 SVG 渲染器
