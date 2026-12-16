@@ -1,0 +1,44 @@
+resources:
+  - path: SKILL.md
+    kind: skill
+    description: 技能本体：生成模式与编辑模式、六项核查、输出契约
+  - path: environment/resources.yaml
+    kind: manifest
+    description: 资源入口
+  - path: README.md
+    kind: doc
+    description: 快速开始、两种模式、限制与维护
+  - path: rules/edit_rules.md
+    kind: rule
+    description: 编辑约束（保版式/不转图片/最小改动）与版面规则
+  - path: scripts/build_deck.py
+    kind: script
+    runtime: python3
+    description: 大纲 JSON → .pptx（标题页/内容页/备注/页码）
+  - path: scripts/edit_deck.py
+    kind: script
+    runtime: python3
+    description: 安全编辑：替换文字/改备注/增删页/移页/换图，输出 edit_log.json
+  - path: scripts/audit_deck.py
+    kind: script
+    runtime: python3
+    description: 可打开/有标题/无空页/要点长度/备注/编辑落地 六项核查
+  - path: scripts/make_result.py
+    kind: script
+    runtime: python3
+    description: 合成 result.json
+  - path: examples/demo_outline.json
+    kind: example
+    description: 最小示例大纲（示意）
+  - path: examples/demo_edits.json
+    kind: example
+    description: 最小示例编辑指令（示意）
+  - path: examples/demo_result.json
+    kind: example
+    description: 最小示例输出（示意）
+
+dependencies:
+  python: ">=3.8"
+  third_party:
+    - name: python-pptx
+      required: true
