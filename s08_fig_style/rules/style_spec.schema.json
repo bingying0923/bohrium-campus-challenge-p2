@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "figure-series style_spec",
+  "type": "object",
+  "required": ["palette", "fonts", "lines", "icons", "panel_labels", "canvas"],
+  "properties": {
+    "name": {"type": "string"},
+    "source": {"type": "string"},
+    "palette": {
+      "type": "object",
+      "required": ["primary", "background", "text"],
+      "properties": {
+        "primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "secondary": {"type": "string"},
+        "accent": {"type": "string"},
+        "warm": {"type": "string"},
+        "neutral": {"type": "string"},
+        "background": {"type": "string"},
+        "text": {"type": "string"}
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "family": {"type": "string"}, "title_pt": {"type": "number"},
+        "label_pt": {"type": "number"}, "tick_pt": {"type": "number"},
+        "panel_pt": {"type": "number"}
+      }
+    },
+    "lines": {"type": "object"},
+    "icons": {"type": "object"},
+    "panel_labels": {"type": "object"},
+    "canvas": {"type": "object"},
+    "forbidden": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
