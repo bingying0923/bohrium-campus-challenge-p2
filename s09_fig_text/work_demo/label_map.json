@@ -1,0 +1,91 @@
+{
+ "lang": "zh",
+ "labels": [
+  {
+   "id": "l1",
+   "before": "线粒体",
+   "after": "线粒体",
+   "box": [
+    40,
+    20,
+    120,
+    30
+   ],
+   "region": "top-left",
+   "changed": false
+  },
+  {
+   "id": "l2",
+   "before": "ATP生成",
+   "after": "ATP 合成",
+   "box": [
+    200,
+    80,
+    140,
+    30
+   ],
+   "region": "center",
+   "changed": true
+  },
+  {
+   "id": "l3",
+   "before": "conc ug/L",
+   "after": "conc ug/L",
+   "box": [
+    60,
+    200,
+    160,
+    26
+   ],
+   "region": "axis",
+   "changed": false
+  },
+  {
+   "id": "l4",
+   "before": "92 %",
+   "after": "92%",
+   "box": [
+    360,
+    200,
+    80,
+    26
+   ],
+   "region": "axis",
+   "changed": true
+  },
+  {
+   "id": "l5",
+   "before": "25C",
+   "after": "25 °C",
+   "box": [
+    480,
+    200,
+    60,
+    26
+   ],
+   "region": "axis",
+   "changed": true
+  }
+ ],
+ "changes": [
+  {
+   "id": "l2",
+   "before": "ATP生成",
+   "after": "ATP 合成",
+   "reason": "glossary: 名词间加空格"
+  },
+  {
+   "id": "l4",
+   "before": "92 %",
+   "after": "92%",
+   "reason": "rule: 百分号前不加空格"
+  },
+  {
+   "id": "l5",
+   "before": "25C",
+   "after": "25 °C",
+   "reason": "glossary: 温度单位规范"
+  }
+ ],
+ "unresolved": []
+}
