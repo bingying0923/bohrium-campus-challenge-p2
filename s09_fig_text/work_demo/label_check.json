@@ -1,0 +1,16 @@
+{
+ "lang": "zh",
+ "checked": 5,
+ "issues": {
+  "accuracy": [
+   {
+    "label": "l3",
+    "issue": "文字不一致：期望 'conc ug/L'，实际 'conc µg/L'"
+   }
+  ],
+  "completeness": [],
+  "language": []
+ },
+ "ok": false,
+ "blocking": 1
+}
