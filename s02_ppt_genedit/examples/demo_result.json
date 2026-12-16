@@ -1,0 +1,87 @@
+{
+ "case_id": "demo-pptge-001",
+ "status": "success",
+ "mode": "edit",
+ "deck": "deck.pptx",
+ "slide_count": 3,
+ "slides": [
+  {
+   "index": 1,
+   "title": "低浓度铅离子比色检测",
+   "bullet_count": 0,
+   "has_notes": true
+  },
+  {
+   "index": 2,
+   "title": "方法与流程",
+   "bullet_count": 2,
+   "has_notes": true
+  },
+  {
+   "index": 3,
+   "title": "主要结果",
+   "bullet_count": 2,
+   "has_notes": true
+  }
+ ],
+ "edits_applied": [
+  {
+   "op": "replace_text",
+   "page": 2,
+   "hits": 1,
+   "before": "方法",
+   "after": "方法与流程"
+  },
+  {
+   "op": "set_notes",
+   "page": 2,
+   "hits": 1,
+   "before": "",
+   "after": "先讲输入，再讲处理，最后讲读数。"
+  },
+  {
+   "op": "replace_text",
+   "page": 3,
+   "hits": 1,
+   "before": "结果",
+   "after": "主要结果"
+  }
+ ],
+ "checks": {
+  "open": {
+   "ok": true,
+   "issues": []
+  },
+  "titles": {
+   "ok": true,
+   "issues": []
+  },
+  "empty": {
+   "ok": true,
+   "issues": []
+  },
+  "length": {
+   "ok": true,
+   "issues": []
+  },
+  "notes": {
+   "ok": true,
+   "issues": []
+  },
+  "edits": {
+   "ok": true,
+   "issues": []
+  }
+ },
+ "unresolved": [],
+ "artifacts": [
+  {
+   "path": "deck.pptx",
+   "kind": "pptx"
+  },
+  {
+   "path": "edit_log.json",
+   "kind": "json"
+  }
+ ]
+}
