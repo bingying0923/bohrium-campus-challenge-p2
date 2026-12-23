@@ -58,6 +58,16 @@ def main():
         elif t.get("name") == "mann_whitney_u":
             interp.append("Mann-Whitney U 检验：U=%.1f，p=%.4g，%s（两组分布位置差异的稳健检验）。"
                           % (t["statistic"], t["p"], "差异显著" if t["significant"] else "未达显著性"))
+        elif t.get("name") == "paired_t":
+            interp.append("配对 t 检验：t=%.2f，df=%d，p=%.4g，均值差 95%% CI %s~%s，dz=%.2f，%s。"
+                          % (t["statistic"], t["df"], t["p"], t["ci95"]["low"], t["ci95"]["high"],
+                             t["effect_size"]["value"],
+                             "差异显著" if t["significant"] else "差异未达显著性"))
+        elif t.get("name") == "two_proportion_z":
+            interp.append("两比例 z 检验：z=%.2f，p=%.4g，比例 %s vs %s，效应量 h=%.2f，%s。"
+                          % (t["statistic"], t["p"], t["rates"][0], t["rates"][1],
+                             t["effect_size"]["value"],
+                             "差异显著" if t["significant"] else "差异未达显著性"))
         elif t.get("name") == "oneway_anova":
             interp.append("单因素 ANOVA：F(%d,%d)=%.2f，p=%.4g，η²=%.3f，%s。"
                           % (t["df"][0], t["df"][1], t["statistic"], t["p"],
