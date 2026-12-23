@@ -8,7 +8,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from stats_core import f_upper, t_two_tailed
+from stats_core import chi2_upper, f_upper, t_two_tailed
 
 
 def read_table(path):
@@ -129,6 +129,41 @@ def step_analyze(df, spec):
             out["tests"].append({"name": "oneway_anova", "statistic": round(float(f), 4), "df": [d1, d2],
                                  "p": round(float(f_upper(f, d1, d2)), 8),
                                  "effect_size": {"name": "eta_squared", "value": round(float(ssb / (ssb + ssw)), 4)}})
+    elif design == "correlation":
+        y = spec.get("y")
+        if y and y in df.columns:
+            a = pd.to_numeric(df[outcome], errors="coerce")
+            b = pd.to_numeric(df[y], errors="coerce")
+            sub = pd.concat([a, b], axis=1).dropna()
+            if len(sub) >= 4:
+                r = float(sub.iloc[:, 0].corr(sub.iloc[:, 1]))
+                n = len(sub)
+                t = r * math.sqrt((n - 2) / max(1e-12, 1 - r * r))
+                pv = t_two_tailed(t, n - 2)
+                out["tests"].append({"name": "pearson_r", "n": n,
+                                      "statistic": round(r, 4), "p": round(float(pv), 6),
+                                      "effect_size": {"name": "r", "value": round(r, 4)}})
+            else:
+                out["notes"].append("样本量不足，未做相关")
+        else:
+            out["notes"].append("缺少 y 列，未做相关")
+    elif design == "categorical":
+        y = spec.get("y")
+        if y and y in df.columns:
+            tab = pd.crosstab(df[outcome].astype(str), df[y].astype(str))
+            n = int(tab.to_numpy().sum())
+            chi2 = 0.0
+            for i in range(tab.shape[0]):
+                for j in range(tab.shape[1]):
+                    e = tab.iloc[i].sum() * tab.iloc[:, j].sum() / n if n else 0
+                    if e > 0:
+                        chi2 += (tab.iloc[i, j] - e) ** 2 / e
+            dof = (tab.shape[0] - 1) * (tab.shape[1] - 1)
+            pv = chi2_upper(chi2, dof) if dof > 0 else 1.0
+            out["tests"].append({"name": "chi_square", "n": n, "statistic": round(float(chi2), 4),
+                                  "df": dof, "p": round(float(pv), 8)})
+        else:
+            out["notes"].append("缺少 y 列，未做卡方检验")
     return out
 
 
