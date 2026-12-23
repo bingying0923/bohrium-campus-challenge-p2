@@ -28,6 +28,12 @@ version: 1.0.0
 
 ## 4. 执行流程
 
+### Step 0 先读输入（重要）
+
+1. 读 /input/case.json：数据路径、列名、参数、output_contract（result.json 必须字段，逐项对照补全）。
+2. ls /input 看实际文件名。
+3. 脚本用绝对路径：技能挂在 /skills/weekly-skill（不在就 ls /skills 找到实际目录），不要用 scripts/... 相对路径。
+
 ### Step 1 字段画像
 
 ```bash
