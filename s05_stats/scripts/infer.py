@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from stats_core import chi2_upper, f_upper, t_two_tailed  # noqa: E402
+from stats_core import chi2_upper, f_upper, t_crit, t_two_tailed  # noqa: E402
 
 
 def read_table(path):
@@ -160,6 +160,59 @@ def main():
                           "ci95": {"low": None if lo is None else round(lo, 4),
                                    "high": None if hi is None else round(hi, 4), "method": "Fisher z"}})
 
+    elif design == "paired":
+        y = spec.get("y")
+        if y and y in df.columns:
+            df[y] = pd.to_numeric(df[y], errors="coerce")
+            a = pd.to_numeric(df[outcome], errors="coerce")
+            b = pd.to_numeric(df[y], errors="coerce")
+            d = (b - a).dropna().to_numpy(dtype=float)
+            if len(d) < 4:
+                unresolved.append({"issue": "配对样本不足", "why": "n<4 不做配对检验"})
+            else:
+                sd = d.std(ddof=1)
+                se = sd / math.sqrt(len(d)) if sd > 0 else 0.0
+                t = d.mean() / se if se > 0 else 0.0
+                p = t_two_tailed(t, len(d) - 1)
+                tc = t_crit(len(d) - 1)
+                lo, hi = d.mean() - tc * se, d.mean() + tc * se
+                dz = d.mean() / sd if sd > 0 else 0.0
+                tests.append({"name": "paired_t", "n": int(len(d)),
+                              "statistic": round(float(t), 4), "df": len(d) - 1,
+                              "p": round(float(p), 6), "alpha": alpha, "significant": p < alpha,
+                              "effect_size": {"name": "cohens_dz", "value": round(float(dz), 4)},
+                              "ci95": {"low": round(float(lo), 4), "high": round(float(hi), 4),
+                                        "method": "t interval"}})
+        else:
+            unresolved.append({"issue": "paired 设计需要 y 列（配对后测）", "why": "缺少配对变量"})
+
+    elif design == "proportion":
+        # outcome 为 0/1（或 True/False），group 为两组
+        s = pd.to_numeric(df[outcome], errors="coerce")
+        gk = list(pd.Series(df[group]).dropna().unique())
+        if len(gk) >= 2:
+            x1 = s[df[group] == gk[0]].dropna()
+            x2 = s[df[group] == gk[1]].dropna()
+            n1, n2 = len(x1), len(x2)
+            c1, c2 = float(x1.sum()), float(x2.sum())
+            p1, p2 = (c1 / n1 if n1 else 0), (c2 / n2 if n2 else 0)
+            pool = (c1 + c2) / (n1 + n2) if (n1 + n2) else 0
+            se_pool = math.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2)) if n1 and n2 else 0
+            z = (p1 - p2) / se_pool if se_pool > 0 else 0.0
+            p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(2))))
+            se_diff = math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2) if n1 and n2 else 0
+            h = 2 * math.asin(math.sqrt(p1)) - 2 * math.asin(math.sqrt(p2))
+            tests.append({"name": "two_proportion_z", "groups": [str(gk[0]), str(gk[1])],
+                          "n": [n1, n2], "rates": [round(p1, 4), round(p2, 4)],
+                          "statistic": round(float(z), 4), "p": round(float(p), 6),
+                          "alpha": alpha, "significant": p < alpha,
+                          "effect_size": {"name": "cohens_h", "value": round(float(h), 4)},
+                          "ci95": {"low": round(p1 - p2 - 1.96 * se_diff, 4),
+                                    "high": round(p1 - p2 + 1.96 * se_diff, 4),
+                                    "method": "Wald"}})
+        else:
+            unresolved.append({"issue": "proportion 设计需要两个分组", "why": "组数不足"})
+
     elif design == "categorical":
         y = spec.get("y")
         tab = pd.crosstab(df[outcome], df[y])
@@ -181,10 +234,19 @@ def main():
                       "ci95": {"low": None, "high": None, "method": "无"}})
 
     if len(tests) > 1:
+        m = len(tests)
         for t in tests:
-            t["corrected_p"] = min(1.0, t["p"] * len(tests))
-            t["correction"] = "bonferroni x%d" % len(tests)
+            t["corrected_p"] = min(1.0, t["p"] * m)
+            t["correction"] = "bonferroni x%d" % m
+        order = sorted(range(m), key=lambda i: tests[i]["p"])
+        run = 0.0
+        for rank, idx in enumerate(order):
+            adj = min(1.0, (m - rank) * tests[idx]["p"])
+            run = max(run, adj)
+            tests[idx]["holm_p"] = round(run, 8)
 
+    for t in tests:
+        t["significant"] = bool(t.get("significant"))
     out = {"design": design, "outcome": outcome, "group": group, "alpha": alpha,
            "n": int(len(df)), "tests": tests, "unresolved": unresolved}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)) or ".", exist_ok=True)
