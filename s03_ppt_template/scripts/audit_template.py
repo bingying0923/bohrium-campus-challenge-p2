@@ -29,7 +29,7 @@ def main():
     content = json.load(open(args.content, encoding="utf-8-sig")) if args.content and os.path.exists(args.content) else {}
 
     issues = {"template_inherited": [], "placeholders": [], "theme_preserved": [],
-              "overflow": [], "footer": []}
+              "overflow": [], "footer": [], "filled": [], "font_size": []}
     slides_info = []
     for i, sl in enumerate(deck.slides, start=1):
         lay_name = sl.slide_layout.name
@@ -74,6 +74,22 @@ def main():
                 need = lines * size * 1.4
                 if need > box_h * 1.15:
                     issues["overflow"].append({"page": i, "issue": "占位符文本可能溢出（需≈%.0fpt, 框 %.0fpt）" % (need, box_h)})
+            except Exception:
+                pass
+        # 占位符是否真的填了内容 + 字号是否过小
+        for ph in sl.placeholders:
+            try:
+                t = str(ph.placeholder_format.type)
+                if any(k in t for k in ("DATE", "FOOTER", "SLIDE_NUMBER")):
+                    continue
+                txt = ph.text_frame.text.strip() if ph.has_text_frame else ""
+                if not txt:
+                    issues["filled"].append({"page": i, "issue": "占位符为空: %s" % ph.name})
+                    continue
+                for p in ph.text_frame.paragraphs:
+                    for r in p.runs:
+                        if r.font.size and r.font.size.pt < 12:
+                            issues["font_size"].append({"page": i, "issue": "字号过小: %s pt" % r.font.size.pt})
             except Exception:
                 pass
         slides_info.append({"index": i, "layout": lay_name, "title_placeholder": has_title,
