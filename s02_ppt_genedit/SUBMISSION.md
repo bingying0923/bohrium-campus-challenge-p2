@@ -11,3 +11,11 @@
 ## 好效果
 
 自备 3 页大纲生成 `deck0.pptx`，再执行 3 条编辑（第 2 页标题"方法"→"方法与流程"、第 2 页改备注、第 3 页"结果"→"主要结果"）：3 条全部命中（hits=3/3，unresolved=0），复核 blocking=0，`result.json` 为 success。局限：不改 SmartArt/图表内部结构；跨 run 替换会整段重写（格式取首 run）；未在平台的 3 个固定案例上运行，不声称基准分数。
+
+
+## 第二次提交的改进（同为自备样例实测）
+
+- 生成时可自动缩字号（按文本框宽度/高度估算，最低 11pt），避免长要点溢出
+- 生成时支持 image 字段插图片
+- SKILL 增加 Step 0：先读 /input/case.json 的 output_contract、用绝对路径 /skills/weekly-skill/scripts/ 调脚本
+- 自测：3 页 demo 大纲重新生成成功（3 页），六项核查 0 blocking
