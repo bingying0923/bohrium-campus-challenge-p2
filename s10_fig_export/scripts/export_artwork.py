@@ -58,6 +58,17 @@ def load_requirements(path):
         "line_width_max": float(lw.get("max", 3.0)),
         "max_kb": float(req.get("max_kb", req.get("max_file_kb", 20000))),
     }
+    # case_id 可能只在 /input/case.json 里
+    if not out["case_id"]:
+        for cp in ("/input/case.json", os.path.join(os.path.dirname(os.path.abspath(path)) if False else ".", "case.json")):
+            try:
+                if os.path.exists(cp):
+                    cj = json.load(open(cp, encoding="utf-8-sig"))
+                    if cj.get("case_id") or cj.get("id"):
+                        out["case_id"] = cj.get("case_id") or cj.get("id")
+                        break
+            except Exception:
+                pass
     return out
 
 
