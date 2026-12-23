@@ -29,7 +29,12 @@ version: 1.0.0
 
 ## 4. 执行流程
 
-### Step 0 读题
+### Step 0 读输入 + 定脚本路径（重要）
+
+1. 读 `/input/case.json`：模式（generate/edit）、大纲或 deck 路径、模板路径、`output_contract`（result.json 必须字段，逐项对照补全）。
+2. 脚本用绝对路径：技能在 `/skills/weekly-skill`（不在就 `ls /skills` 找）；不要用 `scripts/...` 相对路径。
+
+### Step 0b 读题
 
 确认模式、模板、页数上限、是否要求页脚/页码。写 `work/plan.json`。
 
