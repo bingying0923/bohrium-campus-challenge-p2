@@ -48,6 +48,25 @@ def add_text(slide, x, y, w, h, lines, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TO
         ea.set("typeface", FONT)
 
 
+def fit_bullet_size(bullets, width_emu, height_emu, start=16, minimum=11):
+    import math
+    if not bullets:
+        return start
+    text = "\n".join(str(b) for b in bullets)
+    cjk = sum(1 for ch in text if ord(ch) > 0x2E80)
+    units = cjk + (len(text) - cjk) * 0.55
+    w_pt = width_emu / 12700.0
+    h_pt = height_emu / 12700.0
+    size = start
+    while size > minimum:
+        per = max(1, int(w_pt / size))
+        lines = math.ceil(units / per)
+        if lines * size * 1.45 <= h_pt * 0.95:
+            break
+        size -= 1
+    return size
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--outline", required=True)
@@ -79,8 +98,14 @@ def main():
                 y += 0.85
             bullets = s.get("bullets") or []
             if bullets:
+                bsize = fit_bullet_size(bullets[:5], Inches(11.5), Inches(3.6), start=16)
                 add_text(slide, 0.85, y, 11.5, 3.6,
-                         [("▪ " + b, 16, False, DARK) for b in bullets[:5]], gap=10, spacing=1.3)
+                         [("▪ " + b, bsize, False, DARK) for b in bullets[:5]], gap=10, spacing=1.3)
+            if s.get("image") and os.path.exists(s["image"]):
+                try:
+                    slide.shapes.add_picture(s["image"], Inches(8.6), Inches(2.2), Inches(4.0), Inches(3.0))
+                except Exception:
+                    pass
             if s.get("evidence"):
                 add_text(slide, 0.8, 6.55, 11.7, 0.4,
                          [("证据：" + "；".join(e.get("ref", "") for e in s["evidence"]), 10.5, False, GRAY)])
