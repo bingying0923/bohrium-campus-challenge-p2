@@ -28,6 +28,11 @@ version: 1.0.0
 
 ## 4. 执行流程
 
+### Step 0 先读输入（重要）
+
+1. 读 /input/case.json：数据路径、分组/结果列、output_contract（result.json 必须字段，逐项对照补全）。
+2. 脚本用绝对路径（技能在 /skills/weekly-skill，不在就 ls /skills 找）。
+
 ### Step 1 描述统计
 
 ```bash
@@ -47,6 +52,8 @@ python3 scripts/infer.py --input data.csv --spec work/spec.json --out work/infer
 | 两组连续 | Welch t（默认）/ Mann-Whitney | Cohen's d / 秩二列相关 | 差值 95% CI（bootstrap） |
 | 多组连续 | 单因素 ANOVA | η² | 组均值 CI |
 | 连续×连续 | Pearson r（偏态用 Spearman） | r | Fisher z 区间 |
+| 配对前后测 | paired t | Cohen's dz | t 区间 |
+| 两组比例 | 两比例 z 检验 | Cohen's h | Wald 区间 |
 | 分类×分类 | χ²（2×2 用 Yates） | Cramér's V | — |
 
 - 缺省 α = 0.05；多重比较时给 Bonferroni 校正结果并注明
