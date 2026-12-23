@@ -11,3 +11,12 @@
 ## 好效果
 
 自备示例：两组各 8 个观测。因样本量 <30 自动改用 Mann-Whitney：U=64，p=0.000778，秩二列相关 -1.0；描述统计 A 组 n=8 均值 12.06、B 组 n=8 均值 9.93；result.json success。局限：不做事后两两检验（只做校正）；不做正态性检验（样本量+偏度 heuristic）；小样本结论外推需谨慎；未在平台固定案例上运行。
+
+
+## 第二次提交的改进（同为自备样例实测）
+
+- 新增 design=paired（配对 t，Cohen's dz，t 区间）与 design=proportion（两比例 z，Cohen's h，Wald 区间）
+- 多重比较同时给 Bonferroni 与 Holm 校正
+- 描述统计每组增加均值 95% CI；stats_core 增加 t 临界值 t_crit
+- SKILL 增加 Step 0（读 case.json / output_contract / 绝对路径）
+- 自测：两组示例仍走 Mann-Whitney（U=64，p=0.000778）；配对示例 n=6 得 t 检验 p=0.1967；两比例示例 z 检验 p=0.1967
