@@ -11,3 +11,10 @@
 ## 好效果
 
 自备 4 站点浓度数据 + question=比较：自动选 bar，生成 800×500 SVG（标题、站点轴、浓度 µg/L 纵轴、5 个刻度），audit blocking=0，result.json success。验证过 `chart=auto` 时按列类型判断（类别 x + 数值 y → bar），也修过 render 里自动模式误走折线分支的问题。局限：只做二维单图（不分面、不热图、不小提琴）；类别 >15 取前 14+其他；不出 PNG（可用外部工具转）；未在平台固定案例上运行。
+
+
+## 第二次提交的改进（同为自备样例实测）
+
+- 新增箱线图（chart=box：IQR 箱体、中位数线、须线），看分布时可分组
+- SKILL 增加 Step 0（读 case.json / output_contract / 绝对路径）
+- 自测：4 站点浓度示例用 box 生成 800×500 SVG，audit 0 blocking
