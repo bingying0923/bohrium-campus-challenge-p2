@@ -11,3 +11,13 @@
 ## 好效果
 
 用 python-pptx 默认模板（11 个版式：Title Slide / Title and Content 等）实测：1 页标题 + 3 页内容全部写进占位符，套用版式名正确，六项核查 blocking=0，`result.json` success。同时修正过一个真实问题：模板自带示例页会让页数与标题占位符核查报错，`apply_template.py` 现在会先清空示例页再填。局限：溢出是字符数估算而非真实排版引擎；只填标题/正文占位符，图表图片占位符不自动填；未在平台固定案例上运行。
+
+
+## 第二次提交的改进（同为自备样例实测）
+
+- 版式选择改为**按占位符类型**（TITLE/CENTER_TITLE；BODY/OBJECT）而不是只按版式名，找不到再退回空白版式
+- 支持两栏版式（two_content：left/right）与图片占位符插图（insert_picture）
+- 标题/正文自动缩字号到放得下（下限 12pt）
+- 核查新增两项：占位符是否真的填了内容（filled）、字号是否过小（font_size）
+- SKILL 增加 Step 0（读 case.json / output_contract / 绝对路径）
+- 自测：默认模板 11 版式下，标题页+3 内容页全部写进占位符，六项核查 0 blocking
