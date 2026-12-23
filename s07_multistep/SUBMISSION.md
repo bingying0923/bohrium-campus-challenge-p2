@@ -11,3 +11,10 @@
 ## 好效果
 
 自备 16 行两组数据（outcome=score，group=group，design=two_group）跑全流程：6 步全部 success（load 0.0s、profile 0.02s、clean 0.01s、analyze 0.24s、visualize 0.01s、report 0.0s），产出 report.md / chart.svg / cleaned.csv / analysis.json / pipeline_state.json；Welch t=15.5823、p≈0（<1e-6）、Cohen's d=7.79；audit blocking=0。局限：出图固定为分组均值柱状图；analyze 以两组/多组比较为主；不做多重比较校正；未在平台固定案例上运行。
+
+
+## 第二次提交的改进（同为自备样例实测）
+
+- analyze 新增 design=correlation（Pearson r + p）与 design=categorical（列联表 χ²）
+- SKILL 增加 Step 0（读 case.json / output_contract / 绝对路径）
+- 自测：16 行两组示例 6 步全 success（Welch t=15.58，d=7.79）；改动后重跑通过
