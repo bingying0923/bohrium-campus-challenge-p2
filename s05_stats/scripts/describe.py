@@ -13,6 +13,9 @@ import sys
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stats_core import t_crit  # noqa: E402
+
 
 def read_table(path):
     if path.lower().endswith((".xlsx", ".xls")):
@@ -30,9 +33,14 @@ def summarize(x):
     if len(x) == 0:
         return {"n": 0}
     q1, q3 = np.percentile(x, [25, 75])
+    ci = None
+    if len(x) > 1:
+        se = x.std(ddof=1) / np.sqrt(len(x))
+        tc = t_crit(len(x) - 1) if len(x) - 1 >= 1 else 1.96
+        ci = [round(float(x.mean() - tc * se), 4), round(float(x.mean() + tc * se), 4)]
     return {"n": int(len(x)), "mean": round(float(x.mean()), 4),
             "sd": round(float(x.std(ddof=1)), 4) if len(x) > 1 else None,
-            "median": round(float(np.median(x)), 4),
+            "ci95": ci,
             "iqr": round(float(q3 - q1), 4),
             "min": round(float(x.min()), 4), "max": round(float(x.max()), 4),
             "skew": round(float(((x - x.mean()) ** 3).mean() / (x.std() ** 3 + 1e-12)), 3)}
