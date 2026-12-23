@@ -28,6 +28,16 @@ version: 1.0.0
 
 ## 4. 执行流程
 
+### Step 0 先读输入（重要）
+
+1. 读 `/input/case.json`：`case_id`、模板路径、内容路径、`output_contract`（result.json 必须包含的字段，**逐字段对照补全**）。
+2. `ls /input` 看实际文件名。
+3. 脚本用绝对路径调用（技能挂载在 `/skills/weekly-skill`；不在就 `ls /skills` 找到实际目录），不要用 `scripts/...` 相对路径。
+
+```bash
+python3 /skills/weekly-skill/scripts/inspect_template.py --template /input/template.pptx --out work/tmap.json
+```
+
 ### Step 1 读模板
 
 ```bash
