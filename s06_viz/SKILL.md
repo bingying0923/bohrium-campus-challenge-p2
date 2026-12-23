@@ -28,6 +28,12 @@ version: 1.0.0
 
 ## 4. 执行流程
 
+### Step 0 先读输入（重要）
+
+1. 读 /input/case.json：数据路径、列名、参数、output_contract（result.json 必须字段，逐项对照补全）。
+2. ls /input 看实际文件名。
+3. 脚本用绝对路径：技能挂在 /skills/weekly-skill（不在就 ls /skills 找到实际目录），不要用 scripts/... 相对路径。
+
 ### Step 1 选图
 
 ```bash
@@ -37,7 +43,7 @@ python3 scripts/choose_chart.py --input data.csv --spec work/spec.json --out wor
 | 问题 | 数据形态 | 图表 |
 |---|---|---|
 | 比较类别 | 分类 + 数值 | 柱状图（降序） |
-| 看分布 | 单数值 | 直方图 / 箱线 |
+| 看分布 | 单数值（可按类分组） | 直方图 / 箱线图（chart=box） |
 | 看趋势 | 时间 + 数值 | 折线图 |
 | 看相关 | 两个数值 | 散点图（可加拟合线） |
 | 看组成 | 部分/整体 | 柱状或堆叠（不用 3D 饼图） |
