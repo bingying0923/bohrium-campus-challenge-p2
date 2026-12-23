@@ -22,9 +22,26 @@ rules.json:
 import argparse
 import json
 import os
+import re
 import sys
 
 import pandas as pd
+
+
+def loose_numeric(s):
+    """从文本里抽取数字（"12.3 mg/L" → 12.3）。返回 (Series, 转换数, 失败数)"""
+    direct = pd.to_numeric(s, errors="coerce")
+    if direct.notna().sum() >= s.notna().sum() * 0.95:
+        return direct, int(direct.notna().sum()), int(s.notna().sum() - direct.notna().sum())
+    def pick(x):
+        if pd.isna(x):
+            return None
+        if isinstance(x, (int, float)):
+            return x
+        m = re.search(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", str(x).replace(",", ""))
+        return float(m.group(0)) if m else None
+    out = s.map(pick)
+    return out, int(out.notna().sum()), int(s.notna().sum() - out.notna().sum())
 
 
 def read_table(path):
@@ -69,6 +86,12 @@ def main():
             df[c] = df[c].apply(lambda x: x.strip() if isinstance(x, str) else x)
         if r.get("lower"):
             df[c] = df[c].apply(lambda x: x.lower() if isinstance(x, str) else x)
+        if r.get("numeric") or r.get("parse_number"):
+            num, conv, fail = loose_numeric(df[c])
+            df[c] = num
+            log["rules_applied"].append({"column": c, "rule": "coerce:numeric",
+                                         "params": {"converted": conv, "failed": fail},
+                                         "affected_rows": conv})
         if "category_map" in r:
             before = df[c].copy()
             df[c] = df[c].replace(r["category_map"])
@@ -121,6 +144,20 @@ def main():
                                              "params": {"value": str(val)}, "affected_rows": miss})
 
         # 异常值
+        if r.get("outliers") == "winsorize":
+            num2 = pd.to_numeric(df[c], errors="coerce")
+            if num2.notna().sum() > 3:
+                q1, q3 = num2.quantile(0.25), num2.quantile(0.75)
+                iqr = q3 - q1
+                if iqr > 0:
+                    lo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+                    mask = (num2 < lo) | (num2 > hi)
+                    if mask.any():
+                        df[c + "__orig"] = df[c]
+                        df[c] = num2.clip(lower=lo, upper=hi)
+                        log["rules_applied"].append({"column": c, "rule": "outliers:winsorize",
+                                                     "params": {"method": "iqr", "low": float(lo), "high": float(hi)},
+                                                     "affected_rows": int(mask.sum())})
         if r.get("outliers", "flag") == "flag":
             num = pd.to_numeric(df[c], errors="coerce")
             if num.notna().sum() > 3:
