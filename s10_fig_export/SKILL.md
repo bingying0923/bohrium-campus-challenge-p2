@@ -27,9 +27,28 @@ version: 1.0.0
 
 ## 4. 执行流程
 
+### Step 0 先定位文件（很重要）
+
+不要假设文件在固定位置。先做三件事：
+
+1. 读 `/input/case.json`：里面有 `case_id`、作图脚本路径、要求 JSON 路径、以及 `output_contract`（result.json 必须带的字段，**逐个字段对照补全，缺字段是硬伤**）。
+2. `ls /input` 看实际文件名（可能是 `requirements.json` / `figure.py` 或带前缀的名字）。
+3. 找到本技能脚本的绝对路径：通常在 `/skills/weekly-skill/scripts/export_artwork.py`（若不在，`ls /skills` 找到挂载目录）。
+
+### Step 1 导出
+
 ```bash
-python3 scripts/export_artwork.py requirements.json figure_script.py /app/output
+python3 /skills/weekly-skill/scripts/export_artwork.py /input/<要求>.json /input/<作图脚本>.py /app/output
+# 或参数形式：
+python3 /skills/weekly-skill/scripts/export_artwork.py --requirements /input/<要求>.json \
+    --script /input/<作图脚本>.py --out-dir /app/output
 ```
+
+> 若 `/skills/weekly-skill` 不存在，把路径换成 `ls /skills` 看到的实际目录；**不要**用 `scripts/...` 相对路径（当前目录不一定是技能目录）。
+
+### Step 2 合成 result.json
+
+`export_artwork.py` 会写一份基础 `result.json`（含 case_id / file / format / preflight / all_pass / checks / unresolved / artifacts）。**建议**再用 `/input/case.json` 的 `output_contract` 对照一遍：字段名不同就改成契约里的名字，契约要求而脚本没给的字段补上（值必须来自实测或输入文件）。
 
 脚本做五件事：
 
