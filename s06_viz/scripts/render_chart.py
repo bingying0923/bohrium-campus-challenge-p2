@@ -177,6 +177,42 @@ def main():
             cv.rect(cx - bw / 2, MT + ph * (1 - (v - ylo) / (yhi - ylo)), bw,
                     ph * v / (yhi - ylo), PALETTE[0])
 
+    elif chart == "box":
+        d = df[[x, y]].dropna()
+        d[y] = pd.to_numeric(d[y], errors="coerce")
+        d = d.dropna()
+        groups = [str(k) for k in d[x].unique()][:15]
+        stats = []
+        for g in groups:
+            a = d.loc[d[x].astype(str) == g, y].to_numpy(dtype=float)
+            if len(a) == 0:
+                continue
+            q1, med, q3 = pd.Series(a).quantile([0.25, 0.5, 0.75]).tolist()
+            iqr = q3 - q1
+            lo = a[a >= q1 - 1.5 * iqr].min() if iqr > 0 else a.min()
+            hi = a[a <= q3 + 1.5 * iqr].max() if iqr > 0 else a.max()
+            stats.append((g, q1, med, q3, float(lo), float(hi)))
+        groups = [t[0] for t in stats]
+        lo_v = min(t[4] for t in stats) if stats else 0
+        hi_v = max(t[5] for t in stats) if stats else 1
+        yticks = nice_ticks(lo_v, hi_v)
+        ylo, yhi = yticks[0], yticks[-1]
+        cv.axes([0] * len(stats), yticks, lambda i: ML + pw * (i + 0.5) / max(1, len(stats)),
+                lambda v: MT + ph * (1 - (v - ylo) / (yhi - ylo)), groups)
+        bw = pw / max(1, len(stats)) * 0.5
+        line = PALETTE[0]
+        for i, (g, q1, med, q3, mn, mx) in enumerate(stats):
+            cx = ML + pw * (i + 0.5) / max(1, len(stats))
+            yq1 = MT + ph * (1 - (q1 - ylo) / (yhi - ylo))
+            yq3 = MT + ph * (1 - (q3 - ylo) / (yhi - ylo))
+            ymed = MT + ph * (1 - (med - ylo) / (yhi - ylo))
+            ymn = MT + ph * (1 - (mn - ylo) / (yhi - ylo))
+            ymx = MT + ph * (1 - (mx - ylo) / (yhi - ylo))
+            cv.add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (cx, ymn, cx, yq1, line))
+            cv.add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (cx, yq3, cx, ymx, line))
+            cv.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="%s" stroke-width="1.5"/>' % (cx - bw / 2, yq3, bw, yq1 - yq3, line))
+            cv.add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2"/>' % (cx - bw / 2, ymed, cx + bw / 2, ymed, line))
+
     else:  # line / scatter
         if group and group in df.columns:
             series = [(str(k), sub.sort_values(x)) for k, sub in df.dropna(subset=[x, y]).groupby(group)]
