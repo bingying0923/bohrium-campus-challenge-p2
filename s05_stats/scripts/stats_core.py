@@ -117,3 +117,15 @@ def gammaincc(a, x):
 
 def chi2_upper(x, df):
     return gammaincc(df / 2.0, x / 2.0)
+
+
+def t_crit(df, alpha=0.05):
+    """t 分布双侧临界值（二分法）。"""
+    lo, hi = 0.0, 200.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if t_two_tailed(mid, df) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
